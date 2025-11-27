@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Invitación Boda Emma y Raúl</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Invitación Boda Emma y Raúl">
+<meta property="og:description" content="Acompáñanos en un día inolvidable.">
+<meta property="og:url" content="https://geraldream.github.io/invitacionbodaemmayraul/">
+<meta property="og:image" content="https://geraldream.github.io/invitacionbodaemmayraul/Miniatura.jpg">
+<meta property="og:image:alt" content="Invitación Boda Emma y Raúl">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Invitación Boda Emma y Raúl">
+<meta name="twitter:description" content="Acompáñanos en un día inolvidable.">
+<meta name="twitter:image" content="https://geraldream.github.io/invitacionbodaemmayraul/Miniatura.jpg">
+
+<style>
+/* Base */
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff;}
+#sobre,#contenedor,.seccion{width:100vw;height:100vh;}
+#sobre{display:flex;justify-content:center;align-items:center;background:#fff;}
+#sobre img,.fondo1,#fondo2-img,#fondo3-img,#fondo4-img,#fondo5-img,#fondo6-img{
+  max-width:100vw;max-height:100vh;object-fit:contain;display:block;cursor:pointer;
+}
+#contenedor{overflow-y:auto;scroll-snap-type:y mandatory;display:none;-webkit-overflow-scrolling:touch;}
+.seccion{scroll-snap-align:start;display:flex;justify-content:center;align-items:center;position:relative;}
+#fondo2-wrapper,#fondo3-wrapper,#fondo4-wrapper,#fondo5-wrapper,#fondo6-wrapper{position:relative;display:inline-block;}
+
+/* Contador */
+#contador{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;gap:4vh;text-align:center;font-family:'Great Vibes',cursive;font-weight:700;color:#000;
+}
+.bloque{display:flex;flex-direction:column;align-items:center;}
+.numero{font-size:8vh;line-height:1;}
+.label{font-size:3vh;margin-top:1vh;line-height:1;}
+
+/* Play/Pause */
+#playarea{
+  position:absolute;bottom:20%;right:13%;
+  width:10vh;height:10vh;min-width:60px;min-height:60px;
+  cursor:pointer;background:transparent;z-index:15;
+}
+
+/* No bloquear enlaces invisibles con la imagen */
+#fondo4-img,#fondo5-img,#fondo6-img{pointer-events:none;}
+
+/* Enlaces invisibles (coordenadas exactas) */
+.link-ceremonia{position:absolute;top:43.4%;left:33.4%;width:33.1%;height:3.6%;background:transparent;z-index:20;}
+.link-recepcion{position:absolute;top:81.0%;left:32.5%;width:33.1%;height:3.6%;background:transparent;z-index:20;}
+.link-liverpool{position:absolute;top:32.4%;left:35.2%;width:27.8%;height:5.2%;background:transparent;z-index:20;}
+.link-whatsapp{position:absolute;top:76.6%;left:43.1%;width:13.9%;height:7.8%;background:transparent;z-index:20;}
+.link-whatsapp2{position:absolute;top:6.0%;left:17.0%;width:11.1%;height:6.3%;background:transparent;z-index:20;}
+.link-facebook{position:absolute;top:6.3%;left:44.4%;width:11.1%;height:6.3%;background:transparent;z-index:20;}
+.link-instagram{position:absolute;top:6.0%;left:71.9%;width:11.1%;height:6.3%;background:transparent;z-index:20;}
+
+/* Fondo general solo en horizontal (PC o móvil girado) */
+@media (orientation: landscape) {
+  body {
+    background-image: url("Fondotodo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  #sobre { background:#fff; } /* sobre siempre blanco */
+}
+</style>
+</head>
+<body>
+
+<!-- Sobre (abre invitación y dispara música) -->
+<div id="sobre">
+  <img id="abrir" src="Sobre.jpg" alt="Abrir invitación">
+</div>
+
+<!-- Contenido -->
+<div id="contenedor">
+  <!-- Sección 1 -->
+  <div class="seccion">
+    <img class="fondo1" src="Fondo1.jpg" alt="Portada">
+  </div>
+
+  <!-- Sección 2 (contador + play/pause) -->
+  <div class="seccion">
+    <div id="fondo2-wrapper">
+      <img id="fondo2-img" src="Fondo2.jpg" alt="Sección 2">
+      <div id="contador">
+        <div class="bloque"><div class="numero" id="dias">00</div><div class="label">días</div></div>
+        <div class="bloque"><div class="numero" id="horas">00</div><div class="label">horas</div></div>
+        <div class="bloque"><div class="numero" id="minutos">00</div><div class="label">min</div></div>
+        <div class="bloque"><div class="numero" id="segundos">00</div><div class="label">seg</div></div>
+      </div>
+      <div id="playarea" aria-label="Play/Pausa"></div>
+    </div>
+  </div>
+
+  <!-- Sección 3 -->
+  <div class="seccion">
+    <div id="fondo3-wrapper">
+      <img id="fondo3-img" src="Fondo3.jpg" alt="Sección 3">
+    </div>
+  </div>
+
+  <!-- Sección 4 -->
+  <div class="seccion">
+    <div id="fondo4-wrapper">
+      <img id="fondo4-img" src="Fondo4.jpg" alt="Ceremonia y recepción">
+      <a href="https://maps.app.goo.gl/ZgKqDuXUfBoEEUux5" target="_blank" rel="noopener" class="link-ceremonia" aria-label="Ver ubicación ceremonia"></a>
+      <a href="https://maps.app.goo.gl/GAcxG4CsS2BscnsB6" target="_blank" rel="noopener" class="link-recepcion" aria-label="Ver ubicación recepción"></a>
+    </div>
+  </div>
+
+  <!-- Sección 5 -->
+  <div class="seccion">
+    <div id="fondo5-wrapper">
+      <img id="fondo5-img" src="Fondo5.jpg" alt="Sección 5">
+      <a href="https://www.liverpool.com.mx/tienda/home" target="_blank" rel="noopener" class="link-liverpool" aria-label="Ir a Liverpool"></a>
+      <a href="https://wa.me/525530759268?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20a%20la%20Boda%20de%20Emma%20%26%20Ra%C3%BAl..." target="_blank" rel="noopener" class="link-whatsapp" aria-label="Confirmar asistencia por WhatsApp"></a>
+    </div>
+  </div>
+
+  <!-- Sección 6 -->
+  <div class="seccion">
+    <div id="fondo6-wrapper">
+      <img id="fondo6-img" src="Fondo6.jpg" alt="Sección 6">
+      <a href="https://wa.me/525530759268?text=Hola" target="_blank" rel="noopener" class="link-whatsapp2" aria-label="Enviar Hola por WhatsApp"></a>
+      <a href="https://www.facebook.com/profile.php?id=61581110590628" target="_blank" rel="noopener" class="link-facebook" aria-label="Ir al perfil de Facebook"></a>
+      <a href="https://www.instagram.com/geraldreamworks/" target="_blank" rel="noopener" class="link-instagram" aria-label="Ir al perfil de Instagram"></a>
+    </div>
+  </div>
+</div>
+
+<!-- Audio -->
+<audio id="musica" src="Musica.mp3" loop playsinline></audio>
+
+<script>
+/* Referencias */
+const abrir=document.getElementById("abrir");
+const contenedor=document.getElementById("contenedor");
+const sobre=document.getElementById("sobre");
+const musica=document.getElementById("musica");
+const playarea=document.getElementById("playarea");
+const dias=document.getElementById("dias");
+const horas=document.getElementById("horas");
+const minutos=document.getElementById("minutos");
+const segundos=document.getElementById("segundos");
+
+let reproduciendo=false;
+
+/* Al abrir: oculta sobre, muestra contenido y arranca música */
+abrir.addEventListener("click", async ()=>{
+  sobre.style.display="none";
+  contenedor.style.display="block";
+  try{
+    await musica.play();
+    reproduciendo=true;
+  }catch(e){
+    reproduciendo=false;
+  }
+});
+
+/* Contador */
+function actualizarContador(){
+  const fecha=new Date("June 17, 2026 19:00:00").getTime();
+  const ahora=Date.now();
+  const dif=fecha-ahora;
+
+  const d=Math.max(0,Math.floor(dif/(1000*60*60*24)));
+  const h=Math.max(0,Math.floor((dif%(1000*60*60*24))/(1000*60*60)));
+  const m=Math.max(0,Math.floor((dif%(1000*60*60))/(1000*60)));
+  const s=Math.max(0,Math.floor((dif%(1000*60))/1000));
+
+  dias.textContent=d.toString().padStart(2,"0");
+  horas.textContent=h.toString().padStart(2,"0");
+  minutos.textContent=m.toString().padStart(2,"0");
+  segundos.textContent=s.toString().padStart(2,"0");
+}
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+/* Botón play/pause */
+playarea.addEventListener("click", async ()=>{
+  if(!reproduciendo){
+    try{
+      await musica.play();
+      reproduciendo=true;
+    }catch(e){
+      reproduciendo=false;
+    }
+  }else{
+    musica.pause();
+    reproduciendo=false;
+  }
+});
+</script>
+</body>
+</html>
